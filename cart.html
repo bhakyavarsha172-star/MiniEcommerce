@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart - Glow Cosmetics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Glow Cosmetics - Cart</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="cart">
+    <h2>Your Cart</h2>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+    </table>
+    <p id="grandTotal"></p>
+    <a href="products.html">Continue Shopping</a>
+</section>
+
+<footer>
+    <p>© 2026 Glow Cosmetics</p>
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let table = document.querySelector("table");
+let grandTotal = 0;
+
+cart.forEach(item => {
+    let row = table.insertRow();
+    row.insertCell(0).innerText = item.name;
+    row.insertCell(1).innerText = "₹" + item.price;
+    row.insertCell(2).innerText = item.quantity;
+    row.insertCell(3).innerText = "₹" + (item.price * item.quantity);
+    grandTotal += item.price * item.quantity;
+});
+
+document.getElementById("grandTotal").innerText = "Grand Total: ₹" + grandTotal;
+</script>
+
+</body>
+</html>
